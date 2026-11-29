@@ -11,9 +11,13 @@
         <link rel="stylesheet" href="../css/responsivo.css" />
     </head>
     <body>
-        <nav class="nav">
+        <nav class="nav nav-menu-sanduiche">
             <div class="logo"></a><img src="../img/logo-horizontal.png" alt="BA - Biblioteca Atena" /><span>Biblioteca Atena<small>IFG Campus Inhumas</small></span></div>
-            <ul class="menu">
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-admin">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <ul class="menu" id="menu-admin">
                 <a href="index.html">Início</a>
                 <a href="jogos.html">Jogos</a>
                 <a href="meus-dados.html" class="ativo">Minha conta</a>
@@ -31,7 +35,7 @@
                 <a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
             </aside>
             <main class="principal">
-                <div class="topo"><h1>Jogos</h1><a href="adicionar-jogo.html" class="btn">Adicionar jogo +</a></div>
+                <div class="topo"><h1>Jogos</h1><a href="editar-jogo.html" class="btn">Adicionar jogo +</a></div>
                 <div class="topo"><span></span><input class="busca" type="text" placeholder="Pesquisar jogo" /></div>
                 <table class="tabela">
                     <tr><th>Imagem</th><th>Nome</th><th>Categoria</th><th>Idade</th><th>Jogadores</th><th>Disponível</th><th>Ações</th></tr>
@@ -41,8 +45,10 @@
                 </table>
             </main>
         </div>
+    </div>
         <div class="footer">
             <p>&copy; 2026 Biblioteca Atena - IFG Campus Inhumas. Todos os direitos reservados.</p>
         </div>
+        <script src="../js/menu.js"></script>
     </body>
 </html>

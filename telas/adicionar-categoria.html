@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Biblioteca Atena - Adicionar categoria</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link rel="stylesheet" href="../css/index.css" />
+        <link rel="stylesheet" href="../css/estilo.css" />
+        <link rel="stylesheet" href="../css/admin.css" />
+        <link rel="stylesheet" href="../css/responsivo.css" />
+    </head>
+    <body>
+        <nav class="nav nav-menu-sanduiche">
+            <div class="logo">
+                <img src="../img/logo-horizontal.png" alt="BA - Biblioteca Atena" />
+                <span>Biblioteca Atena<small>IFG Campus Inhumas</small></span>
+            </div>
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-admin">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <ul class="menu" id="menu-admin">
+                <a href="index.html">Início</a>
+                <a href="jogos.html">Jogos</a>
+                <a href="meus-dados.html" class="ativo">Minha conta</a>
+            </ul>
+        </nav>
+        <div class="admin">
+            <aside class="lateral">
+                <a href="painel.html"><i class="fa-solid fa-house"></i> Painel</a>
+                <a href="jogos-equipe.html"><i class="fa-solid fa-cube"></i> Jogos</a>
+                <a href="categorias.html" class="ativo"><i class="fa-solid fa-tags"></i> Categorias</a>
+                <a href="usuarios.html"><i class="fa-solid fa-users"></i> Usuários</a>
+                <a href="emprestimos.html"><i class="fa-solid fa-calendar"></i> Empréstimos</a>
+                <a href="relatorios.html"><i class="fa-solid fa-chart-simple"></i> Relatórios</a>
+                <a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+            </aside>
+            <main class="principal">
+                <h1>Adicionar categoria</h1>
+                <form class="form-grid" action="categorias.html">
+                    <label class="larga" for="nome-categoria">Nome da categoria</label>
+                    <input class="larga" id="nome-categoria" name="nome" type="text" placeholder="Ex.: Estratégia" required />
+                    <label class="larga" for="descricao-categoria">Descrição</label>
+                    <textarea class="larga" id="descricao-categoria" name="descricao" rows="4" placeholder="Descreva os jogos desta categoria" required></textarea>
+                    <label class="larga" for="icone-categoria">Ícone da categoria</label>
+                    <input class="larga" id="icone-categoria" name="icone" type="file" accept="image/*" />
+                    <div class="larga botoes-form">
+                        <a href="categorias.html" class="btn btn-claro">Cancelar</a>
+                        <button type="submit" class="btn">Salvar categoria</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+        <div class="footer">
+            <p>&copy; 2026 Biblioteca Atena - IFG Campus Inhumas. Todos os direitos reservados.</p>
+        </div>
+        <script src="../js/menu.js"></script>
+    </body>
+</html>

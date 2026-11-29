@@ -60,7 +60,7 @@ body {
 
     padding: 15px 3%;
 
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
 
@@ -198,7 +198,6 @@ body {
         justify-content: center;
         align-items: flex-start;
         padding: 40px 20px;
-        margin-top: 6%;
 }
 
 .cartao {
@@ -328,13 +327,10 @@ body {
    ========================================================= */
 .content {
     flex: 1 0 auto;
-    margin-bottom: 40px;
 }
 
 .footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
+    position: static;
     width: 100%;
     background-color: var(--verde-escuro);
     color: white;
@@ -343,11 +339,89 @@ body {
 }
 
 @media (max-width: 700px) {
-    body {
-        padding-top: 150px;
-    }
-
     .cartao {
         padding: 28px 20px;
     }
+}
+/* Base: sem borda, só o texto e um fundo quase invisível */
+.menu a, nav a {
+    position: relative;
+    display: inline-block;
+    padding: 8px 18px 10px;
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    background: transparent;
+    border: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Traço simples embaixo da palavra (escondido por padrão) */
+.menu a::after, nav a::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 5px;
+    height: 2px;
+    border-radius: 2px;
+    background: #ffffff;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Hover: sombreado leve + traço fraquinho (secundário) */
+.menu a:hover, nav a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+.menu a:hover::after, nav a:hover::after {
+    opacity: 0.35;
+}
+
+.nav .menu a:hover:not(.ativo),
+.nav-index .menu a:hover:not(.ativo) {
+    background: transparent;
+    border-bottom-color: transparent;
+}
+
+.nav .menu a:hover:not(.ativo)::after,
+.nav-index .menu a:hover:not(.ativo)::after {
+    opacity: 0;
+}
+
+/* Tela atual: sombreado mais presente + traço firme (principal) */
+.menu a.ativo, nav a.ativo {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-weight: 600;
+}
+.menu a.ativo::after, nav a.ativo::after {
+    opacity: 1;
+}
+
+.menu a.ativo:hover, nav a.ativo:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* Acessibilidade: navegação por teclado */
+.menu a:focus-visible, nav a:focus-visible {
+    outline: 2px solid #e0b93a;
+    outline-offset: 2px;
+}
+
+/* Espaço entre os botões */
+.menu, nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}/* Tela atual: sombreado mais presente + traço firme (principal) */
+.menu a.ativo, nav a.ativo {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-weight: 600;
+    border: none;            /* remove a bordinha inferior antiga */
+    border-bottom: none;
 }

@@ -11,14 +11,19 @@
         <link rel="stylesheet" href="../css/responsivo.css" />
     </head>
     <body>
-        <nav class="nav">
+        <nav class="nav nav-menu-sanduiche">
             <div class="logo"></a><img src="../img/logo-horizontal.png" alt="BA - Biblioteca Atena" /><span>Biblioteca Atena<small>IFG Campus Inhumas</small></span></div>
-            <ul class="menu">
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-admin">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <ul class="menu" id="menu-admin">
                 <a href="index.html">Início</a>
                 <a href="jogos.html">Jogos</a>
                 <a href="meus-dados.html" class="ativo">Minha conta</a>
             </ul>
         </nav>
+           <div class="conteudo">
         <div class="admin">
             <aside class="lateral">
                 <a href="painel.html"><i class="fa-solid fa-house"></i> Painel</a>
@@ -40,6 +45,7 @@
                     <tr data-status="devolvido"><td>Pedro Santos</td><td>Jogo 3</td><td>10/09/2026</td><td>17/09/2026</td><td><span class="selo">Devolvido</span></td><td class="acoes"><a href="#"><i class="fa-solid fa-pen"></i></a></td></tr>
                 </table>
             </main>
+        </div>
         </div>
         <div class="footer">
             <p>&copy; 2026 Biblioteca Atena - IFG Campus Inhumas. Todos os direitos reservados.</p>
@@ -71,5 +77,6 @@
 
             busca.addEventListener("input", aplicar);
         </script>
+        <script src="../js/menu.js"></script>
     </body>
 </html>

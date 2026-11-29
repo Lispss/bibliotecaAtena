@@ -12,14 +12,19 @@
     </head>
     <body>
         <div class="content">
-            <nav class="nav">
+            <nav class="nav nav-menu-sanduiche">
                 <div class="logo"></a><img src="../img/logo-horizontal.png" alt="BA - Biblioteca Atena" /><span>Biblioteca Atena<small>IFG Campus Inhumas</small></span></div>
-                <ul class="menu">
+                <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-admin">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <ul class="menu" id="menu-admin">
                     <a href="index.html">Início</a>
                     <a href="jogos.html">Jogos</a>
                     <a href="meus-dados.html" class="ativo">Minha conta</a>
                 </ul>
             </nav>
+             <div class="conteudo">
             <div class="admin">
                 <aside class="lateral">
                     <a href="painel.html"><i class="fa-solid fa-house"></i> Painel</a>
@@ -31,7 +36,7 @@
                     <a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
                 </aside>
                 <main class="principal">
-                    <div class="topo"><h1>Categorias</h1><a href="#" class="btn">Adicionar categoria +</a></div>
+                    <div class="topo"><h1>Categorias</h1><a href="adicionar-categoria.html" class="btn">Adicionar categoria +</a></div>
                     <div class="topo"><span></span><input class="busca" type="text" placeholder="Pesquisar categoria" /></div>
                     <table class="tabela">
                         <tr><th>Ícone</th><th>Nome</th><th>Qtd. de jogos</th><th>Descrição</th><th>Ações</th></tr>
@@ -42,8 +47,10 @@
                 </main>
             </div>
         </div>
-        <footer class="footer">
+        </div>
+         <div class="footer">
             <p>&copy; 2026 Biblioteca Atena - IFG Campus Inhumas. Todos os direitos reservados.</p>
-        </footer>
+        </div>
+         <script src="../js/menu.js"></script>
     </body>
 </html>

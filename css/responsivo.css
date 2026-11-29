@@ -1,4 +1,3 @@
-```css
 /* =========================================================
    RESPONSIVO PARA TODOS OS TAMANHOS DE TELA
 
@@ -325,10 +324,6 @@ body {
     /* =====================================================
        BANNER
        ===================================================== */
-
-    .banner {
-        margin-top: 70px;
-    }
 
     .banner input {
         width: 100%;
@@ -977,4 +972,242 @@ body {
 
         font-size: 1.05rem;
     }
+}
+
+/* Ajustes finais para evitar conteúdo encoberto ou inacessível em telas estreitas. */
+html,
+body {
+    width: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: visible;
+}
+
+.content,
+.conteudo,
+.admin,
+.catalogo,
+.detalhes,
+.principal,
+.lista {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.content,
+.conteudo,
+.admin,
+.catalogo,
+.detalhes {
+    width: 100%;
+}
+
+.conteudo {
+    flex-wrap: wrap;
+}
+
+.conteudo > .admin {
+    flex: 1 1 100%;
+}
+
+.conteudo > .footer {
+    flex: 0 0 100%;
+}
+
+.footer {
+    position: static;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: auto;
+    overflow-wrap: anywhere;
+}
+
+.pagina-inicial {
+    padding-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+    .principal {
+        width: 100%;
+    }
+
+    .admin .tabela {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 800px) {
+    body {
+        overflow-x: visible;
+    }
+
+    .nav:not(.nav-index) .menu {
+        display: flex;
+        flex: 0 0 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 8px;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .nav:not(.nav-index) .menu a {
+        padding: 6px 10px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .lateral {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 4px;
+        width: 100%;
+        min-height: 0;
+        overflow: visible;
+        padding: 8px;
+    }
+
+    .lateral a {
+        min-width: 0;
+        margin: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .admin,
+    .catalogo,
+    .detalhes {
+        align-items: stretch;
+    }
+
+    .abas {
+        flex-wrap: wrap;
+        overflow: visible;
+    }
+
+    .resumo {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .form-grid > * {
+        min-width: 0;
+    }
+
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea {
+        max-width: 100%;
+    }
+
+    .botoes-form .btn {
+        flex: 1 1 140px;
+        text-align: center;
+    }
+
+    .banner h1 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav,
+    .nav-index {
+        padding: 8px 12px;
+    }
+
+    .nav .logo,
+    .nav-index .logo {
+        min-width: 0;
+    }
+
+    .nav .logo span,
+    .nav-index .logo span {
+        overflow-wrap: anywhere;
+    }
+
+    .admin,
+    .catalogo,
+    .detalhes {
+        padding: 16px 12px;
+    }
+
+    .cartao {
+        padding: 24px 16px;
+    }
+
+    .footer {
+        padding: 14px 12px;
+    }
+}
+
+.nav.nav-menu-sanduiche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nav.nav-menu-sanduiche .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.nav.nav-menu-sanduiche .menu {
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    margin: 10px 0 0;
+    padding: 8px;
+}
+
+.nav.nav-menu-sanduiche .menu.aberto {
+    display: flex;
+}
+
+.nav.nav-menu-sanduiche .menu li {
+    width: 100%;
+    list-style: none;
+}
+
+.nav.nav-menu-sanduiche .menu a {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    color: #fff;
+    text-align: left;
+    text-decoration: none;
+}
+
+.nav.nav-menu-sanduiche .menu-toggle .fa-xmark,
+.nav.nav-menu-sanduiche .menu-toggle.aberto .fa-bars {
+    display: none;
+}
+
+.nav.nav-menu-sanduiche .menu-toggle.aberto .fa-xmark {
+    display: inline-block;
 }
